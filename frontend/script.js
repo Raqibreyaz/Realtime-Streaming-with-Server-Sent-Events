@@ -1,0 +1,17 @@
+const sse = new EventSource("http://localhost:8080/api/sse");
+
+sse.addEventListener("log", (event) => {
+  console.log("log", JSON.parse(event.data));
+
+  const li = document.createElement("li");
+  li.innerText = event.data;
+
+  document.querySelector("#logs").appendChild(li);
+});
+
+sse.addEventListener("message", (event) => {
+  console.log("message", JSON.parse(event.data));
+});
+
+const stopLogs = document.querySelector("#stop");
+stopLogs.addEventListener("click", () => sse.close());
