@@ -6,7 +6,8 @@ sse.addEventListener("log", (event) => {
   const li = document.createElement("li");
   li.innerText = event.data;
 
-  document.querySelector("#logs").appendChild(li);
+  const logsList = document.querySelector("#logs");
+  logsList?.appendChild(li);
 });
 
 sse.addEventListener("message", (event) => {
@@ -14,4 +15,4 @@ sse.addEventListener("message", (event) => {
 });
 
 const stopLogs = document.querySelector("#stop");
-stopLogs.addEventListener("click", () => sse.close());
+stopLogs?.addEventListener("click", () => sse.close());

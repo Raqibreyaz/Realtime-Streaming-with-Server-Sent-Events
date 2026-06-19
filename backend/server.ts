@@ -1,7 +1,10 @@
-const http = require("http");
+import http = require("node:http");
+
+type EventType = { id: number; line: string };
+type HttpServerResponse = typeof http.ServerResponse.prototype;
 
 // sends an event message to client
-function send(client, event) {
+function send(client: HttpServerResponse, event: EventType) {
   client.write(`id:${event.id}\n`);
   client.write("event:log\n");
   client.write(`data:${JSON.stringify(event)}\n\n`);
@@ -39,8 +42,8 @@ http
   });
 
 let seq = 1;
-const events = [];
-let clients = [];
+const events: EventType[] = [];
+let clients: HttpServerResponse[] = [];
 
 // assuming logs are coming per second
 setInterval(() => {
