@@ -1,15 +1,11 @@
 {
+  "extends": "../tsconfig.base.json",
   "compilerOptions": {
-    "target": "es6",
-    "module": "esnext",
+    "module": "es2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "outDir": "dist",
-    "rootDir": ".",
-    "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noImplicitAny": true,
-    "strictNullChecks": true,
-    "sourceMap": true
+    "rootDir": "."
+    // "moduleResolution": "bundler"
   },
   "exclude": ["dist"]
 }

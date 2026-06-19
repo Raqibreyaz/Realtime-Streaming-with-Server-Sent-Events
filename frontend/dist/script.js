@@ -5,11 +5,11 @@ sse.addEventListener("log", (event) => {
     const li = document.createElement("li");
     li.innerText = event.data;
     const logsList = document.querySelector("#logs");
-    logsList === null || logsList === void 0 ? void 0 : logsList.appendChild(li);
+    logsList?.appendChild(li);
 });
 sse.addEventListener("message", (event) => {
     console.log("message", JSON.parse(event.data));
 });
 const stopLogs = document.querySelector("#stop");
-stopLogs === null || stopLogs === void 0 ? void 0 : stopLogs.addEventListener("click", () => sse.close());
+stopLogs?.addEventListener("click", () => sse.close());
 //# sourceMappingURL=script.js.map

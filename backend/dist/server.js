@@ -8,13 +8,12 @@ function send(client, event) {
 }
 http
     .createServer((req, res) => {
-    var _a;
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Content-Type", "text/event-stream");
     res.setHeader("Connection", "keep-alive");
     res.setHeader("Cache-Control", "no-cache");
     res.flushHeaders();
-    const lastEventId = Number((_a = req.headers["last-event-id"]) !== null && _a !== void 0 ? _a : 0);
+    const lastEventId = Number(req.headers["last-event-id"] ?? 0);
     console.log(lastEventId);
     for (const event of events) {
         if (event.id > lastEventId) {
